@@ -220,6 +220,16 @@ body.nav-open .nav-brand .wordmark { color: var(--ink) !important; }
 body.nav-open .nav-links a:not(.btn) { color: var(--ink) !important; }
 body.nav-open .nav-links a:not(.btn):hover { color: var(--barn) !important; }
 body.nav-open .nav-toggle span { background: var(--ink) !important; }
+/* When drawer is open, drop backdrop-filter on the nav. backdrop-filter creates a
+   containing block for fixed-position descendants, which traps the drawer inside
+   the 68px-tall nav and clips its first link. Solid paper background keeps the
+   header looking opaque while the drawer overlays the page. */
+body.nav-open .nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--paper) !important;
+  box-shadow: none !important;
+}
 .nav-inner {
   width: 100%;
   max-width: var(--container);
