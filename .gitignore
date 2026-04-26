@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node (in case form endpoint serverless functions get added later)
+node_modules/
+.env
+.env.local
+
+# Playwright / dev artifacts
+.playwright-mcp/
+audit-*.png
+*.log
+
+# Build outputs (none currently — static site)
+dist/
+.vercel/
+.netlify/

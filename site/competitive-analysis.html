@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smith Ranch — Competitive Analysis</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f4f0;
+  --paper-card: #fffefa;
+  --ink: #1b1a17;
+  --ink-soft: #4a463f;
+  --terracotta: #c45d3e;
+  --barn: #8B1A1A;
+  --gold: #D9A441;
+  --forest: #1B2A1A;
+  --hairline: #e0d8c8;
+  --grain-opacity: 0.04;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 15px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 80px 56px 120px;
+}
+
+/* Cover */
+.cover {
+  text-align: center;
+  padding: 60px 0 80px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.cover-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--terracotta);
+  color: var(--paper);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+h1.cover-title {
+  font-family: 'Instrument Serif', 'Fraunces', serif;
+  font-size: 72px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.cover-subtitle {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+}
+
+.cover-meta {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.cover-meta strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* Section */
+section {
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Instrument Serif', 'Fraunces', serif;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+
+h3 {
+  font-family: 'Instrument Serif', 'Fraunces', serif;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+p { margin-bottom: 16px; max-width: 70ch; }
+
+.lede {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-style: italic;
+  max-width: 65ch;
+}
+
+/* Phase number motif — used as section ornaments */
+.phase-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 92px;
+  line-height: 1;
+  color: var(--hairline);
+  position: absolute;
+  top: -20px;
+  right: 0;
+  font-weight: 400;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Card */
+.card {
+  background: var(--paper-card);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 6px;
+  padding: 28px 32px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 0 var(--hairline);
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  box-shadow: 0 6px 24px rgba(28, 26, 23, 0.08);
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-rank {
+  font-family: 'Instrument Serif', serif;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.card-score {
+  font-family: 'Instrument Serif', serif;
+  font-size: 28px;
+  color: var(--ink);
+}
+
+.card-score small {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  position: relative;
+}
+
+.swatch::after {
+  content: attr(data-hex);
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  font-size: 10px;
+  color: var(--ink-soft);
+  font-family: 'DM Sans', monospace;
+  letter-spacing: 0.05em;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 11px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 99px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.tag.strong { background: var(--terracotta); color: var(--paper); border-color: var(--terracotta); }
+.tag.weak { background: #f7eee8; color: #8a3520; border-color: #e8c8b8; }
+
+/* Comparison table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  background: var(--paper-card);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 var(--hairline);
+  font-size: 13px;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+th {
+  background: var(--forest);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr.smith-row { background: rgba(196, 93, 62, 0.07); }
+tbody tr.smith-row td:first-child { font-weight: 700; color: var(--barn); }
+
+td.score-cell { text-align: center; font-family: 'Instrument Serif', serif; font-size: 18px; }
+
+/* Pattern grid */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.pattern-card {
+  background: var(--paper-card);
+  border-radius: 8px;
+  padding: 24px 26px;
+  border: 1px solid var(--hairline);
+  position: relative;
+}
+
+.pattern-card .num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 56px;
+  color: var(--terracotta);
+  opacity: 0.85;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.pattern-card h4 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* Connector */
+.connector {
+  display: flex;
+  justify-content: center;
+  margin: -20px 0 -20px;
+}
+
+.connector svg {
+  display: block;
+}
+
+/* Footer */
+.report-footer {
+  margin-top: 100px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+.attribution {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.attribution a {
+  color: var(--terracotta);
+  font-weight: 600;
+  border-bottom: 1px solid var(--terracotta);
+  text-decoration: none;
+}
+
+ul.bullet-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.bullet-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+}
+
+ul.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  background: var(--terracotta);
+  border-radius: 50%;
+}
+
+.callout {
+  background: var(--forest);
+  color: var(--paper);
+  padding: 32px 36px;
+  border-radius: 8px;
+  margin: 32px 0;
+  position: relative;
+}
+
+.callout .eyebrow { color: var(--gold); }
+.callout h3 { color: var(--paper); font-style: italic; }
+.callout p { color: rgba(247, 242, 232, 0.85); }
+
+@media (max-width: 720px) {
+  .page { padding: 48px 24px 80px; }
+  h1.cover-title { font-size: 44px; }
+  h2 { font-size: 30px; }
+  h3 { font-size: 22px; }
+  .cover-meta { flex-direction: column; gap: 16px; }
+  .pattern-grid { grid-template-columns: 1fr; }
+  .phase-num { font-size: 60px; }
+  table { font-size: 12px; }
+  th, td { padding: 8px 10px; }
+}
+
+/* Print */
+@media print {
+  body { background: white; font-size: 11pt; }
+  body::before { display: none; }
+  .page { max-width: none; padding: 0.5in 0.7in; }
+  .card, .pattern-card, table { box-shadow: none !important; break-inside: avoid; }
+  section { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .callout { background: #1B2A1A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .swatch, .tag.strong, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<header class="cover">
+  <div class="cover-badge">Competitive Analysis</div>
+  <h1 class="cover-title">Smith Ranch</h1>
+  <p class="cover-subtitle">A 40-acre venue on a private lake — and the case for rebuilding the website around it.</p>
+  <div class="cover-meta">
+    <div>Prepared for<strong>Smith Ranch, Katy TX</strong></div>
+    <div>Niche<strong>Outdoor / ranch event venues</strong></div>
+    <div>Date<strong>April 2026</strong></div>
+  </div>
+</header>
+
+<!-- EXECUTIVE SUMMARY -->
+<section>
+  <div class="eyebrow">Executive Summary</div>
+  <h2>The asset is best in class. The website is bottom decile.</h2>
+  <p class="lede">Smith Ranch already owns what every other Katy wedding venue is trying to manufacture: 40 acres, a wooden gazebo over a private lake, and a multi-generational family story. The current site, built on a 2010-era GoDaddy template, hides every one of those advantages behind a fixed-pixel layout, twenty competing fonts, and a Facebook button as the primary call to action.</p>
+  <p class="lede" style="margin-top:8px;">This report scores the five direct competitors against eight standardized criteria, identifies the five patterns that separate elite venue sites from the rest, and lays out a recommended design direction grounded in that data — not opinion.</p>
+</section>
+
+<div class="connector">
+  <svg width="2" height="60" viewBox="0 0 2 60"><line x1="1" y1="0" x2="1" y2="60" stroke="#c45d3e" stroke-width="1.5" stroke-dasharray="3 4"/></svg>
+</div>
+
+<!-- COMPETITOR PROFILES -->
+<section>
+  <span class="phase-num">01</span>
+  <div class="eyebrow">The Top Five</div>
+  <h2>Direct competitors in the Katy outdoor-venue market</h2>
+  <p>Every venue below sits within 15 miles of Smith Ranch and competes for the same intent searches. Two of them — Beckendorff Farms and The Springs — actively outrank Smith Ranch for the venue's own street name.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-rank">No. 1 · The Polish Benchmark</div>
+        <h3>Agave Estates</h3>
+      </div>
+      <div class="card-score">66<small>/80</small></div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" data-hex="#7C5A3E" style="background:#7C5A3E;"></div>
+      <div class="swatch" data-hex="#E8DCC4" style="background:#E8DCC4;"></div>
+      <div class="swatch" data-hex="#1A1A1A" style="background:#1A1A1A;"></div>
+    </div>
+    <p style="margin-top:24px;"><strong>Hook:</strong> "One event per day, exclusively." Hall of Fame badge from The Knot, six named-couple reviews above the fold, Honeybook quote flow.</p>
+    <div class="tag-row">
+      <span class="tag strong">Hall of Fame badge</span>
+      <span class="tag strong">Editorial photography</span>
+      <span class="tag strong">Frictionless quote flow</span>
+      <span class="tag weak">Generic in places</span>
+      <span class="tag weak">Hidden pricing</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-rank">No. 2 · The Chain Benchmark</div>
+        <h3>The Springs in Katy</h3>
+      </div>
+      <div class="card-score">68<small>/80</small></div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" data-hex="#3F5063" style="background:#3F5063;"></div>
+      <div class="swatch" data-hex="#C9BFA8" style="background:#C9BFA8;"></div>
+      <div class="swatch" data-hex="#FFFFFF" style="background:#FFFFFF;"></div>
+    </div>
+    <p style="margin-top:24px;"><strong>Hook:</strong> "The Wedding Venue Experts." Pricing visible upfront ($3K–$8.5K), 15-hour rentals, an 18-location chain trading on consistency.</p>
+    <div class="tag-row">
+      <span class="tag strong">Transparent pricing</span>
+      <span class="tag strong">Multiple CTAs</span>
+      <span class="tag strong">Awards visible</span>
+      <span class="tag weak">Corporate template</span>
+      <span class="tag weak">No family story</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-rank">No. 3 · The Local Threat</div>
+        <h3>Beckendorff Farms</h3>
+      </div>
+      <div class="card-score">59<small>/80</small></div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" data-hex="#5C4033" style="background:#5C4033;"></div>
+      <div class="swatch" data-hex="#E5D9C0" style="background:#E5D9C0;"></div>
+      <div class="swatch" data-hex="#1F1B17" style="background:#1F1B17;"></div>
+    </div>
+    <p style="margin-top:24px;"><strong>Hook:</strong> "160-year-old barn on the oldest farm in Katy." Same road as Smith Ranch. Twenty named-couple testimonials, named coordinators, strong heritage story.</p>
+    <div class="tag-row">
+      <span class="tag strong">Heritage story</span>
+      <span class="tag strong">Named-couple proof</span>
+      <span class="tag strong">Same-street SEO</span>
+      <span class="tag weak">Modest design</span>
+      <span class="tag weak">No animation</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-rank">No. 4 · The Value Benchmark</div>
+        <h3>Turquoise Acres Ranch</h3>
+      </div>
+      <div class="card-score">49<small>/80</small></div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" data-hex="#2E8C8E" style="background:#2E8C8E;"></div>
+      <div class="swatch" data-hex="#F4E9D2" style="background:#F4E9D2;"></div>
+      <div class="swatch" data-hex="#3A2E1F" style="background:#3A2E1F;"></div>
+    </div>
+    <p style="margin-top:24px;"><strong>Hook:</strong> Goat snuggles, cow cuddling, UTV rides. Pricing is fully transparent ($900–$2,500), which wins the casual browser. 26 acres.</p>
+    <div class="tag-row">
+      <span class="tag strong">Fully transparent pricing</span>
+      <span class="tag strong">Memorable quirk</span>
+      <span class="tag weak">No social proof</span>
+      <span class="tag weak">Basic photography</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-rank">No. 5 · The Flexibility Benchmark</div>
+        <h3>Palm Royal Villa</h3>
+      </div>
+      <div class="card-score">54<small>/80</small></div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" data-hex="#7E1F2C" style="background:#7E1F2C;"></div>
+      <div class="swatch" data-hex="#F1E7DA" style="background:#F1E7DA;"></div>
+      <div class="swatch" data-hex="#0F0F0F" style="background:#0F0F0F;"></div>
+    </div>
+    <p style="margin-top:24px;"><strong>Hook:</strong> "Yes" venue — fireworks, exotic animals, outside catering allowed. 8-acre estate. Heavy CTA repetition ("Request On-Site Tour" 6+ times).</p>
+    <div class="tag-row">
+      <span class="tag strong">CTA discipline</span>
+      <span class="tag strong">3D virtual tour</span>
+      <span class="tag weak">Template aesthetic</span>
+      <span class="tag weak">Smaller footprint</span>
+    </div>
+  </div>
+</section>
+
+<div class="connector">
+  <svg width="2" height="60" viewBox="0 0 2 60"><line x1="1" y1="0" x2="1" y2="60" stroke="#c45d3e" stroke-width="1.5" stroke-dasharray="3 4"/></svg>
+</div>
+
+<!-- COMPARISON TABLE -->
+<section>
+  <span class="phase-num">02</span>
+  <div class="eyebrow">Side by Side</div>
+  <h2>The whole field, scored against the same eight criteria</h2>
+  <p>Every venue is scored 1–10 on each criterion below. Smith Ranch's row makes the gap visible. The asset isn't the problem — the website is.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Venue</th>
+        <th>Search</th>
+        <th>Reviews</th>
+        <th>Visual</th>
+        <th>Mobile</th>
+        <th>Content</th>
+        <th>Proof</th>
+        <th>CTA</th>
+        <th>Speed</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Agave Estates</td>
+        <td class="score-cell">9</td><td class="score-cell">9</td><td class="score-cell">8</td><td class="score-cell">8</td><td class="score-cell">8</td><td class="score-cell">9</td><td class="score-cell">8</td><td class="score-cell">7</td><td class="score-cell"><strong>66</strong></td>
+      </tr>
+      <tr>
+        <td>The Springs Katy</td>
+        <td class="score-cell">9</td><td class="score-cell">9</td><td class="score-cell">8</td><td class="score-cell">9</td><td class="score-cell">8</td><td class="score-cell">9</td><td class="score-cell">9</td><td class="score-cell">7</td><td class="score-cell"><strong>68</strong></td>
+      </tr>
+      <tr>
+        <td>Beckendorff Farms</td>
+        <td class="score-cell">7</td><td class="score-cell">8</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell">9</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell"><strong>59</strong></td>
+      </tr>
+      <tr>
+        <td>Turquoise Acres</td>
+        <td class="score-cell">6</td><td class="score-cell">4</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell">4</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell"><strong>49</strong></td>
+      </tr>
+      <tr>
+        <td>Palm Royal Villa</td>
+        <td class="score-cell">6</td><td class="score-cell">6</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell">7</td><td class="score-cell">6</td><td class="score-cell">8</td><td class="score-cell">7</td><td class="score-cell"><strong>54</strong></td>
+      </tr>
+      <tr class="smith-row">
+        <td>Smith Ranch (now)</td>
+        <td class="score-cell">4</td><td class="score-cell">5</td><td class="score-cell">2</td><td class="score-cell">1</td><td class="score-cell">5</td><td class="score-cell">1</td><td class="score-cell">2</td><td class="score-cell">5</td><td class="score-cell"><strong>25</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="connector">
+  <svg width="2" height="60" viewBox="0 0 2 60"><line x1="1" y1="0" x2="1" y2="60" stroke="#c45d3e" stroke-width="1.5" stroke-dasharray="3 4"/></svg>
+</div>
+
+<!-- SEO -->
+<section>
+  <span class="phase-num">03</span>
+  <div class="eyebrow">SEO Landscape</div>
+  <h2>Where the search opportunity actually is</h2>
+  <p>Going head-to-head with Agave Estates on the term "Katy wedding venue" is a multi-year fight. The faster wins live in the keywords that match Smith Ranch's actual range — and most competitors don't compete for them at all.</p>
+
+  <h3 style="margin-top:32px;">Quick wins (low competition, high intent)</h3>
+  <ul class="bullet-list">
+    <li><strong>"quinceañera venue Katy"</strong> — competitors barely touch this; the pavilion is purpose-built for it</li>
+    <li><strong>"40 acre event venue Katy"</strong> — own the acreage claim outright</li>
+    <li><strong>"kids birthday venue Katy"</strong> — chains don't do birthdays</li>
+    <li><strong>"petting zoo birthday party Katy"</strong> — long-tail, near-zero competition</li>
+    <li><strong>"Easter egg hunt Katy 2026"</strong> — recurring public-event anchor for inbound traffic</li>
+  </ul>
+
+  <h3 style="margin-top:24px;">Defensible second tier</h3>
+  <ul class="bullet-list">
+    <li><strong>"lake wedding venue Katy"</strong> — a direct fight with Beckendorff, but defensible (the gazebo-on-water shot is decisive)</li>
+    <li><strong>"outdoor wedding venue Katy"</strong> — medium-high competition; signature gazebo wins</li>
+    <li><strong>"ranch wedding venue Houston"</strong> — needs a sustained content effort</li>
+  </ul>
+
+  <h3 style="margin-top:24px;">Infrastructure gaps on the existing site</h3>
+  <p>The current GoDaddy build ships none of the technical SEO basics. Every gap below is closed by default in the rebuild.</p>
+  <ul class="bullet-list">
+    <li>No unique <code>&lt;title&gt;</code> or meta description per page</li>
+    <li>No schema.org markup for LocalBusiness or Event</li>
+    <li>No semantic HTML — every element is a <code>&lt;div&gt;</code> in absolute position</li>
+    <li>No XML sitemap, no robots.txt</li>
+    <li>No alt text on any image</li>
+    <li>No Open Graph or Twitter card tags</li>
+  </ul>
+</section>
+
+<div class="connector">
+  <svg width="2" height="60" viewBox="0 0 2 60"><line x1="1" y1="0" x2="1" y2="60" stroke="#c45d3e" stroke-width="1.5" stroke-dasharray="3 4"/></svg>
+</div>
+
+<!-- PATTERNS -->
+<section>
+  <span class="phase-num">04</span>
+  <div class="eyebrow">Patterns of the Top Tier</div>
+  <h2>Five things every elite venue site does</h2>
+  <p>After scoring all five competitors, the ones that score above 60 share five behaviors that the bottom of the market lacks. The rebuild must hit every one.</p>
+
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="num">01</div>
+      <h4>One ownable sentence</h4>
+      <p>Beckendorff: "160-year-old barn." Agave: "One event per day." A single line every visitor remembers.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="num">02</div>
+      <h4>Stacked, named social proof</h4>
+      <p>Hall of Fame badges, named couples, named coordinators, Google review counts — visible above the fold.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="num">03</div>
+      <h4>A primary CTA repeated 5–8 times</h4>
+      <p>Schedule a tour. Request a quote. Check date availability. The same button, every viewport, every page.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="num">04</div>
+      <h4>Editorial venue photography</h4>
+      <p>Hero photo, section breaks, gallery, lightbox. Smith Ranch already has the photos — they're just buried.</p>
+    </div>
+    <div class="pattern-card" style="grid-column:1/-1;">
+      <div class="num">05</div>
+      <h4>A clear pricing breadcrumb</h4>
+      <p>Either real prices, or "starting at" + quote. Hidden everything is the worst option, and it's the current state.</p>
+    </div>
+  </div>
+</section>
+
+<div class="connector">
+  <svg width="2" height="60" viewBox="0 0 2 60"><line x1="1" y1="0" x2="1" y2="60" stroke="#c45d3e" stroke-width="1.5" stroke-dasharray="3 4"/></svg>
+</div>
+
+<!-- POSITIONING CALLOUT -->
+<section>
+  <div class="callout">
+    <div class="eyebrow">The Recommended Positioning</div>
+    <h3>"40 acres on a private lake in Katy — the only venue in town for weddings, quinceañeras, and the Easter Egg Hunt."</h3>
+    <p style="margin-top:16px;">Multi-purpose framed as a feature, not a confusion. The lake-and-gazebo signature in front. Family-owned and rooted in the community as the closing note. Defensible against every competitor on this list, and impossible for the chain venues to copy.</p>
+  </div>
+</section>
+
+<!-- DESIGN DIRECTION -->
+<section>
+  <span class="phase-num">05</span>
+  <div class="eyebrow">Design Direction</div>
+  <h2>Recommended palette, type, and treatment</h2>
+  <p>Refine the existing brand DNA — don't replace it. Smith Ranch's red, ranch character, and family voice are right. The execution is what fails.</p>
+
+  <h3 style="margin-top:32px;">Color</h3>
+  <div class="swatches" style="gap:30px; margin: 16px 0 32px;">
+    <div><div class="swatch" data-hex="#8B1A1A" style="background:#8B1A1A;"></div></div>
+    <div><div class="swatch" data-hex="#1B2A1A" style="background:#1B2A1A;"></div></div>
+    <div><div class="swatch" data-hex="#D9A441" style="background:#D9A441;"></div></div>
+    <div><div class="swatch" data-hex="#F7F2E8" style="background:#F7F2E8;"></div></div>
+    <div><div class="swatch" data-hex="#E0D8C8" style="background:#E0D8C8;"></div></div>
+  </div>
+  <p style="margin-top:24px;">Barn red replaces the existing oversaturated <code>#bf0000</code>. A deep forest near-black grounds the page in place of flat black. Wheat gold drawn from the venue's own sunflower-and-hay photography acts as a single accent. Warm cream backgrounds replace hard white.</p>
+
+  <h3 style="margin-top:32px;">Typography</h3>
+  <p>One display serif. One body sans. That's it. The current site loads twenty Google Fonts and uses none of them coherently.</p>
+  <ul class="bullet-list">
+    <li><strong>Display:</strong> Fraunces (variable serif, warm and editorial)</li>
+    <li><strong>Body:</strong> Inter (16px base, optimized for mobile readability)</li>
+  </ul>
+
+  <h3 style="margin-top:32px;">Animation</h3>
+  <p>None of the top five competitors uses animation meaningfully. That's the opening — restrained, cinematic motion, applied with care, leapfrogs the entire field.</p>
+  <ul class="bullet-list">
+    <li>Subtle parallax on the lake-and-gazebo hero</li>
+    <li>Scroll-triggered fades on section reveals (with <code>prefers-reduced-motion</code> fallback)</li>
+    <li>Hover lift on tour and service cards</li>
+    <li>Smooth nav scroll, no template-y jank</li>
+  </ul>
+
+  <h3 style="margin-top:32px;">What to avoid</h3>
+  <ul class="bullet-list">
+    <li>Multi-font display chaos</li>
+    <li>Wood-plank backgrounds (dated)</li>
+    <li>"Like Us On Facebook!!" as a primary CTA</li>
+    <li>Stock photography — the venue's own shots are stronger</li>
+    <li>Fixed-pixel absolute layouts</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer class="report-footer">
+  <p>Smith Ranch Competitive Analysis · Confidential, prepared for Smith Ranch leadership</p>
+  <div class="attribution">
+    Created by <a href="https://www.chatbotboy.ai/" target="_blank" rel="noopener">Chatbot Boy AI</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
